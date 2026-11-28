@@ -82,7 +82,7 @@ messagesStateReducer	Handles message updates, including message IDs
 
 
 */
-
+/* 
 const tool1 = tool(
     ({a,b})=>{
         return a+b
@@ -141,7 +141,7 @@ const result = await graph.invoke(
     }
 ) 
 
-console.log(result.messages)
+console.log(result.messages) */
 //comment for understand state
 /*
 state esa dikhta hai jab messageannonation put kari hai
@@ -415,10 +415,170 @@ console.log(result.messages);
 
  */
 
+/* 
+subgraph
 
-//subgraph
+   ->readme file
+ */
 
-//readme file
+
+   //short term memory and long term memory
+
+/* 
+Short-Term Memory in LangGraph – Implementation
+
+
+First, understand the concept:
+What is Short-Term Memory?
+Short-term memory allows an AI agent to remember previous messages within the same conversation.
+
+For example:
+User: My name is Gaurav.
+AI: Nice to meet you, Gaurav!
+
+User: I am learning LangGraph.
+AI: That's great!
+
+User: What is my name?
+AI: Your name is Gaurav.
+
+workflow-
+
+
+       User Message
+             |
+             v
+        LangGraph
+             |
+             v
+       Checkpointer
+             |
+             v
+      Load Chat History
+             |
+             v
+        Call LLM
+             |
+             v
+       AI Response
+             |
+             v
+      Update Chat History
+             |
+             v
+        Save State
+
+
+
+        import "dotenv/config";
+
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+
+import {
+    StateGraph,
+    MessagesAnnotation,
+    START,
+    END,
+    MemorySaver
+} from "@langchain/langgraph";
+
+// 1. Initialize LLM
+const model = new ChatGoogleGenerativeAI({
+    model: "gemini-2.5-flash",
+    temperature: 0
+});
+
+// 2. Create Checkpointer
+const checkpointer = new MemorySaver();
+
+// 3. Create Node
+async function chatNode(state) {
+
+    // Previous messages + current message
+    const response = await model.invoke(state.messages);
+
+    // Return AI response
+    return {
+        messages: [response]
+    };
+}
+
+// 4. Create Graph
+const graph = new StateGraph(MessagesAnnotation)
+    .addNode("chat", chatNode)
+    .addEdge(START, "chat")
+    .addEdge("chat", END);
+
+// 5. Compile graph with memory
+const app = graph.compile({
+    checkpointer
+});
+
+// 6. Create conversation ID
+const config = {
+    configurable: {
+        thread_id: "user-101"
+    }
+};
+
+// 7. First conversation
+const response1 = await app.invoke(
+    {
+        messages: [
+            {
+                role: "user",
+                content: "My name is Gaurav."
+            }
+        ]
+    },
+    config
+);
+
+console.log("AI:", response1.messages.at(-1).content);
+
+// 8. Second conversation (same thread)
+const response2 = await app.invoke(
+    {
+        messages: [
+            {
+                role: "user",
+                content: "What is my name?"
+            }
+        ]
+    },
+    config
+);
+
+console.log("AI:", response2.messages.at(-1).content);
+
+explanin imp point
+MemorySaver
+const checkpointer = new MemorySaver();
+
+It saves the graph's state after execution.
+
+thread_id	->
+
+Identifies a conversation
+
+longterm memory baki hai bookmarks me hai and short term memory production bi baki hai abi documantation me bi haia and save hai sab bookmarks me
+
+ */
+
+
+
+
+
+//concept-human in the loop
+
+// HITL.js  file me hai 
+
+
+
+
+
+
+
 
 
 app.listen(3000,()=>{

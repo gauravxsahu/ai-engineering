@@ -505,6 +505,7 @@ An agent is an AI system that can decide which actions to take using available t
        Another
         Tool
 */
+/* 
 const agent = createAgent({
     model,
     tools: [calculator],
@@ -523,7 +524,7 @@ const result=await agent.invoke({
     ]
 })
 console.log(result)
-
+ */
  
 
 

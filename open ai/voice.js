@@ -208,7 +208,7 @@ The user speaks, AI processes the audio and directly generates spoken output.
           AI Voice
 */
 
-const audioBuffer= fs.readFileSync("Recording_3.mp3");
+c/* onst audioBuffer= fs.readFileSync("Recording_3.mp3");
 
 const base64Audio = audioBuffer.toString("base64");
 
@@ -250,12 +250,32 @@ const outputAudioBuffer=Buffer.from(await message.audio.data,"base64");
 //save audio to file
 fs.writeFileSync("output.mp3",outputAudioBuffer);
 console.log("Audio file generated: output.mp3");
+ */
 
 
+// Realtime API
+/* 
+What is the Realtime API?
+Suppose you're using a normal Audio-to-Audio implementation.
 
+The workflow is:
+1. Record audio.
+2. Upload audio.
+3. Wait for AI response.
+4. Download generated audio.
+5. Play audio.
+This works, but it is not a natural live conversation.
 
+Imagine talking to an AI assistant like this:
+You: Hello!
 
+AI: Hi! How can I help you?
 
+You don't want to record and upload a new audio file for every sentence.
+
+You want continuous communication.
+
+ */
 
 
 

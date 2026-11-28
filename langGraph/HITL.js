@@ -1,8 +1,32 @@
 import { StateGraph, Annotation, MemorySaver, interrupt, Command } from "@langchain/langgraph";
 
 import { ChatOpenAI } from "@langchain/openai";
+/* 
+User
+  |
+  v
+AI Agent
+  |
+  v
+Generate Email
+  |
+  v
+Human Approval
+  |
+  +------ Reject
+  |         |
+  |         v
+  |      Stop / Edit
+  |
+  +------ Approve
+            |
+            v
+       Send Email
+            |
+            v
+        Completed
 
-
+ */
 const model = new ChatOpenAI({
     model: "gpt-4o-mini",
 
@@ -88,3 +112,57 @@ const finalResult = await graph.invoke(
 )
 
 console.log(finalResult)
+
+/* 
+real word workflow
+
+              REACT FRONTEND
+                    |
+                    | User Request
+                    v
+              EXPRESS BACKEND
+                    |
+                    v
+                LANGGRAPH
+                    |
+                    v
+             AI GENERATES EMAIL
+                    |
+                    v
+               interrupt()
+                    |
+                    v
+             WORKFLOW PAUSED
+                    |
+                    v
+          BACKEND RETURNS RESPONSE
+                    |
+                    v
+              REACT FRONTEND
+                    |
+                    v
+          HUMAN APPROVAL UI
+          +-------------------+
+          |                   |
+          | Generated Email   |
+          |                   |
+          | [Approve] [Reject]|
+          +-------------------+
+                    |
+              Human Decision
+                    |
+                    v
+              EXPRESS BACKEND
+                    |
+                    v
+           Command({ resume })
+                    |
+                    v
+             LANGGRAPH RESUMES
+                    |
+              +-----+-----+
+              |           |
+           Approved     Rejected
+              |           |
+              v           v
+          Send Email    Stop */
